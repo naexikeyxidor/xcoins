@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SexyHotline.tv — Instant 1-on-1 Live Video Chat Lounge</title>
+  <meta name="description" content="Discover new people and enjoy spontaneous 1-on-1 video conversations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="models-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- STAGE 1: LANDING PAGE -->
+  <main id="stage-landing" class="stage-landing">
+    <section class="hero-section">
+      <div class="hero-video-wrap" aria-hidden="true">
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="images/clara.jpg"
+          class="hero-video">
+          <source src="videos/landing-a.mp4" type="video/mp4" />
+          <source src="https://sexyhotline.tv/landing-assets/shared/mobile/nonadult/landing-a.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <header class="hero-header">
+        <a href="#top" class="brand-link" aria-label="SexyHotline Home">
+          <span class="brand-mark brand-pink">
+            <svg viewBox="0 0 32 32" class="brand-flame" aria-hidden="true">
+              <path
+                d="M17.2 2.5C17.2 2.5 23.4 7.8 23.4 14.3C23.4 16.4 22.7 18.2 21.7 19.6C21.8 18.1 21.1 16.7 19.9 15.8C20.2 18.1 19 20.6 16.3 21.4C14.1 22 12 20.6 11.7 18.5C11.4 16.8 12.4 15.2 13.7 14.3C12 14.6 10.1 16 10.1 18.6C10.1 21.7 12.7 24.3 16 24.3C19.6 24.3 22.5 21.4 22.5 17.8C25.3 19.7 26.5 22.9 25.1 26.2C23.5 29.5 19.7 31 15.8 31C9.5 31 5 26.3 5 20.1C5 13.1 11.4 7.8 17.2 2.5Z" />
+            </svg>
+            <span class="brand-word">sexyhotline</span>
+          </span>
+        </a>
+
+        <div id="landing-lang-bar" class="lang-bar" role="group" aria-label="Language selector"></div>
+      </header>
+
+      <div class="hero-center">
+        <div id="hero-avatar-stack" class="avatar-stack" aria-hidden="true"></div>
+        <h1 id="hero-headline" class="hero-headline">Sexy Video Call with Hot Girls</h1>
+        <p id="hero-supporting" class="hero-supporting">
+          Discover new people and enjoy spontaneous video conversations.
+        </p>
+        <button type="button" id="hero-enter-btn" class="btn-primary hero-cta">
+          <span class="icon-cam" aria-hidden="true"></span>
+          <span id="hero-cta-label">Enter &amp; Start Matching</span>
+        </button>
+        <p id="hero-caption" class="hero-caption">
+          18+ Only · Anonymous Entry · Browser Video Ready
+        </p>
+        <a href="#join-live-section" class="scroll-chevron" aria-label="Scroll to join live video call">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Single-Page Below-Fold Section -->
+    <section id="join-live-section" class="join-section">
+      <div class="join-inner">
+        <div class="section-head">
+          <h2>Online Preview Profiles</h2>
+          <p>Tap any online girl to view her bio and start a private 1-on-1 video call.</p>
+        </div>
+
+        <div id="landing-preview-grid" class="cards-grid cards-grid-4"></div>
+
+        <div class="big-join-box">
+          <div class="pill-badge">Anonymous Entry · Instant 1-on-1 Browser Video</div>
+          <h3>Ready for Spontaneous Video Conversations?</h3>
+          <button type="button" id="big-join-btn" class="btn-primary btn-join-big">
+            <span class="icon-cam" aria-hidden="true"></span>
+            <span>JOIN LIVE VIDEO CALL</span>
+          </button>
+          <p class="trust-note">18+ Only · No Signup · Calls Are Never Recorded</p>
+        </div>
+      </div>
+
+      <footer class="compact-footer">
+        <div class="footer-brand">
+          <strong>sexyhotline<span>.tv</span></strong>
+          <span>·</span>
+          <span id="footer-year">18+ only</span>
+        </div>
+        <div id="footer-lang-links" class="footer-langs"></div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- STAGE 2: LOBBY / DISCOVERY DASHBOARD -->
+  <div id="stage-lobby" class="stage-lobby hidden">
+    <header class="lobby-header">
+      <button type="button" id="lobby-back-btn" class="brand-btn" title="Return to landing page">
+        <span class="brand-mark brand-white">
+          <svg viewBox="0 0 32 32" class="brand-flame" aria-hidden="true">
+            <path
+              d="M17.2 2.5C17.2 2.5 23.4 7.8 23.4 14.3C23.4 16.4 22.7 18.2 21.7 19.6C21.8 18.1 21.1 16.7 19.9 15.8C20.2 18.1 19 20.6 16.3 21.4C14.1 22 12 20.6 11.7 18.5C11.4 16.8 12.4 15.2 13.7 14.3C12 14.6 10.1 16 10.1 18.6C10.1 21.7 12.7 24.3 16 24.3C19.6 24.3 22.5 21.4 22.5 17.8C25.3 19.7 26.5 22.9 25.1 26.2C23.5 29.5 19.7 31 15.8 31C9.5 31 5 26.3 5 20.1C5 13.1 11.4 7.8 17.2 2.5Z" />
+          </svg>
+          <span class="brand-word">sexyhotline</span>
+        </span>
+      </button>
+
+      <button type="button" id="lobby-wallet-pill" class="wallet-pill">
+        <span class="coin-dot" aria-hidden="true"></span>
+        <span id="lobby-coins-count" class="mono">0</span>
+        <span class="wallet-label">Wallet</span>
+        <span aria-hidden="true">›</span>
+      </button>
+    </header>
+
+    <main class="lobby-main">
+      <!-- Tab: Discover -->
+      <section id="tab-discover" class="tab-panel">
+        <div class="discovery-top">
+          <div class="discovery-tabs">
+            <button type="button" id="disc-online-btn" class="disc-tab active">● Online</button>
+            <button type="button" id="disc-queue-btn" class="disc-tab">Live Meet</button>
+          </div>
+        </div>
+        <div id="filter-pills-bar" class="filter-bar">
+          <button type="button" id="filter-sliders-btn" class="filter-icon-btn" aria-label="Filter featured profiles">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </button>
+          <button type="button" id="filter-featured-btn" class="filter-pill active">🔥 Featured</button>
+          <div class="live-updates-ticker" aria-live="polite">
+            <span class="ticker-cam-dot" aria-hidden="true"></span>
+            <div class="ticker-viewport">
+              <p id="live-call-update-text" class="ticker-text"></p>
+            </div>
+          </div>
+        </div>
+        <div id="discover-grid" class="cards-grid"></div>
+      </section>
+
+      <!-- Tab: Favorites -->
+      <section id="tab-favorites" class="tab-panel hidden">
+        <h2 class="panel-title">Favorites</h2>
+        <div id="favorites-list"></div>
+      </section>
+
+      <!-- Tab: Match -->
+      <section id="tab-match" class="tab-panel hidden">
+        <div class="match-layout">
+          <div class="match-controls">
+            <div class="gender-switch">
+              <button type="button" id="gender-female-btn" class="gender-opt active">
+                <span class="sym-f">♀</span>
+                <span><strong>Female</strong><small>9 coins</small></span>
+              </button>
+              <button type="button" id="gender-male-btn" class="gender-opt">
+                <span class="sym-m">♂</span>
+                <span><strong>Male</strong><small>9 coins</small></span>
+              </button>
+            </div>
+
+            <a href="https://trkoffer.org/cl/v/d23646" target="_blank" rel="noopener noreferrer" id="match-free-banner"
+              class="free-banner">
+              <span class="free-banner-left">
+                <span class="coin-dot coin-lg" aria-hidden="true"></span>
+                <span>
+                  <strong>Need Coins for Private Calls?</strong>
+                  <small>Complete an offer to get started</small>
+                </span>
+              </span>
+              <span class="free-tag">GET FREE</span>
+            </a>
+
+            <div class="radar-wrap">
+              <div class="radar-rings">
+                <span class="ring r1"></span>
+                <span class="ring r2"></span>
+                <span class="ring r3"></span>
+                <button type="button" id="tap-match-btn" class="radar-btn" aria-label="Tap to Start Match">
+                  <svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor">
+                    <path
+                      d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z" />
+                  </svg>
+                </button>
+              </div>
+              <p class="radar-title">Tap to Start Match</p>
+              <p id="radar-subtitle" class="radar-sub">Female preference · 9 coins/match</p>
+            </div>
+          </div>
+
+          <div class="match-browse">
+            <div class="section-head">
+              <h2>Browse Profiles</h2>
+              <p>Choose any online girl to see her bio and start a 1-on-1 video call.</p>
+            </div>
+            <div id="match-browse-grid" class="cards-grid cards-grid-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: History -->
+      <section id="tab-history" class="tab-panel hidden">
+        <h2 class="panel-title">Session History</h2>
+        <div id="history-list"></div>
+      </section>
+
+      <!-- Tab: Wallet -->
+      <section id="tab-wallet" class="tab-panel hidden">
+        <h2 class="panel-title">Verified Coin Wallet</h2>
+        <div class="wallet-card">
+          <div class="wallet-top">
+            <div>
+              <small>Local Session ID</small>
+              <p id="wallet-session-id" class="mono"></p>
+            </div>
+            <div class="wallet-balance-box">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <strong id="wallet-balance-num" class="mono">0</strong>
+              <span>coins</span>
+            </div>
+          </div>
+          <a href="https://trkoffer.org/cl/v/d23646" target="_blank" rel="noopener noreferrer" id="wallet-free-btn"
+            class="btn-primary">
+            Get Free Coins
+          </a>
+        </div>
+        <div class="ledger-card">
+          <h3>Reward &amp; Spend Ledger</h3>
+          <div id="wallet-ledger-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating 5-Tab Bottom Dock -->
+    <nav class="bottom-nav" aria-label="Dashboard navigation">
+      <div class="bottom-nav-inner">
+        <button type="button" data-tab="discover" class="nav-tab active">
+          <span class="nav-ico">🔥</span><span>Discover</span>
+        </button>
+        <button type="button" data-tab="favorites" class="nav-tab">
+          <span class="nav-ico">♡</span><span>Favorites</span>
+          <span id="fav-dot" class="fav-dot hidden"></span>
+        </button>
+        <button type="button" data-tab="match" class="nav-tab">
+          <span class="nav-ico">📹</span><span>Match</span>
+        </button>
+        <button type="button" data-tab="history" class="nav-tab">
+          <span class="nav-ico">🕒</span><span>History</span>
+        </button>
+        <button type="button" data-tab="wallet" class="nav-tab">
+          <span class="nav-ico">💰</span><span>Wallet</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- STAGE 3: CAMERA / VIDEO CALL LOUNGE -->
+  <div id="stage-call" class="stage-call hidden">
+    <div class="call-top">
+      <button type="button" id="call-exit-btn" class="circle-btn" aria-label="Exit call">←</button>
+      <div class="caller-pill">
+        <div>
+          <strong id="call-peer-name">Waiting Room</strong>
+          <small id="call-timer" class="mono">00:00 · Local Camera Ready</small>
+        </div>
+      </div>
+      <button type="button" id="call-wallet-btn" class="wallet-pill">
+        <span class="coin-dot" aria-hidden="true"></span>
+        <span id="call-coins-count" class="mono">0</span>
+      </button>
+    </div>
+
+    <div class="call-stage-body">
+      <video id="local-cam-video" autoplay muted playsinline class="local-cam hidden"></video>
+      <div id="call-placeholder" class="call-placeholder">
+        <div class="placeholder-icon">📹</div>
+        <h2 id="call-room-title">Waiting Room — Local Preview</h2>
+        <p>Allow camera access to start your private 1-on-1 room preview.</p>
+        <button type="button" id="enable-cam-btn" class="btn-primary">Enable Camera Preview</button>
+      </div>
+    </div>
+
+    <div class="call-bottom">
+      <div id="call-chat-log" class="call-chat-log"></div>
+      <div class="call-controls">
+        <form id="call-chat-form" class="chat-form">
+          <input id="call-chat-input" type="text" placeholder="Type Your Message..." />
+          <button type="submit">Send</button>
+        </form>
+        <button type="button" id="toggle-mic-btn" class="circle-btn" title="Toggle Mic">🎤</button>
+        <button type="button" id="toggle-cam-btn" class="circle-btn" title="Toggle Cam">📷</button>
+        <button type="button" id="end-call-btn" class="circle-btn end-btn" title="End Call">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 18+ AGE GATE -->
+  <div id="modal-age" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Age verification">
+    <div class="modal-card modal-age-card">
+      <button type="button" id="age-close-btn" class="modal-close" aria-label="Close">✕</button>
+      <h2>Important!!</h2>
+      <p class="age-sub">Please read our rules carefully.</p>
+      <p class="age-warn">
+        WARNING: THIS SITE HAS A ZERO TOLERANCE POLICY FOR UNDERAGE BROADCASTING! IF YOU ARE NOT LEGALLY AN ADULT,
+        ACCESS WILL BE TERMINATED.
+      </p>
+      <p class="age-copy">
+        Confirm you are 18 years or older and agree to our community rules before entering.
+      </p>
+      <label class="age-check">
+        <input type="checkbox" id="age-agree-checkbox" checked />
+        <span>I confirm I am 18+ and agree to Terms, Cookies &amp; Privacy Policy.</span>
+      </label>
+      <button type="button" id="age-accept-btn" class="btn-primary">Got it! Enter</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PROFILE ABOUT ME PREVIEW -->
+  <div id="modal-preview" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Profile Preview">
+    <div class="modal-card modal-preview-card">
+      <button type="button" id="preview-close-btn" class="modal-close" aria-label="Close">✕</button>
+      <div class="preview-flex">
+        <div class="preview-photo-wrap">
+          <img id="preview-photo" src="" alt="" />
+          <span class="online-tag"><span class="pulse-dot"></span>Online</span>
+        </div>
+        <div class="preview-info">
+          <p class="eyebrow-online"><span class="pulse-dot"></span> Online Now · Ready for 1-on-1</p>
+          <h2 id="preview-name"></h2>
+          <p id="preview-location" class="preview-loc"></p>
+          <p id="preview-bio" class="preview-bio"></p>
+          <button type="button" id="preview-try-call-btn" class="btn-primary">
+            Try Video Call
+          </button>
+          <p id="preview-rate-note" class="rate-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOT ENOUGH COINS -->
+  <div id="modal-coin-unlock" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-label="Not Enough Coins">
+    <div class="modal-card modal-coin-card">
+      <button type="button" id="unlock-close-btn" class="modal-close" aria-label="Close">✕</button>
+      <div class="floating-coin" aria-hidden="true">
+        <span class="coin-dot coin-huge"></span>
+      </div>
+      <p id="unlock-balance-eyebrow" class="mono gold-eyebrow">COIN BALANCE: 0</p>
+      <div id="unlock-target-pill" class="target-pill hidden"></div>
+      <h2 id="unlock-heading">Not Enough Coins to Make This Call</h2>
+      <p id="unlock-subheading" class="unlock-sub"></p>
+      <div class="unlock-summary">
+        <span id="unlock-needed-text"></span>
+      </div>
+      <a id="unlock-get-coins-link" href="https://trkoffer.org/cl/v/d23646" target="_blank" rel="noopener noreferrer"
+        class="btn-primary btn-get-coins">
+        GET FREE COINS ↗
+      </a>
+      <div class="countdown-pill">
+        <span>Bonus coins reserved for</span>
+        <strong id="unlock-countdown" class="mono">03:00</strong>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
